@@ -1,0 +1,71 @@
+{
+  "name": "clockmixer",
+  "productName": "ClockMixer",
+  "version": "1.0.0",
+  "description": "Customisable desktop clock widgets – analog, digital, world clock, countdown, stopwatch and alarm. OBS-friendly.",
+  "main": "src/main/main.js",
+  "author": "KaLaMangVT",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "check": "node --check src/main/main.js && node --check src/main/store.js && node --check src/preload/preload.js && node --check src/renderer/shared/clock-core.js && node --check src/renderer/manager/manager.js && node --check src/renderer/widget/widget.js",
+    "build": "electron-builder --win portable nsis",
+    "build:portable": "electron-builder --win portable",
+    "build:installer": "electron-builder --win nsis",
+    "build:store": "electron-builder --win appx"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.clockmixer.app",
+    "productName": "ClockMixer",
+    "copyright": "Copyright © 2026 KaLaMangVT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable",
+        "nsis",
+        "appx"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "ClockMixer"
+    },
+    "appx": {
+      "identityName": "REPLACE_WITH_PARTNER_CENTER_Package_Identity_Name",
+      "publisher": "CN=REPLACE_WITH_PARTNER_CENTER_Publisher_ID",
+      "publisherDisplayName": "REPLACE_WITH_YOUR_PUBLISHER_DISPLAY_NAME",
+      "applicationId": "ClockMixer",
+      "displayName": "ClockMixer",
+      "backgroundColor": "#1d2140",
+      "showNameOnTiles": true,
+      "languages": [
+        "en-US",
+        "th-TH"
+      ]
+    },
+    "portable": {
+      "artifactName": "ClockMixer-${version}-portable.exe"
+    }
+  },
+  "homepage": "https://github.com/KaLaMangVT/ClockMixer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaLaMangVT/ClockMixer.git"
+  }
+}

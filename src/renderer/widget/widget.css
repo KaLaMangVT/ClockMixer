@@ -1,0 +1,29 @@
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: transparent; overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+  cursor: default;
+}
+body.dragging { cursor: grabbing; }
+#stage { position: absolute; inset: 0; }
+
+/* Resize grip – bottom right, only on hover */
+#grip {
+  position: absolute; right: 0; bottom: 0; width: 18px; height: 18px;
+  cursor: nwse-resize; opacity: 0; transition: opacity .15s;
+  background:
+    linear-gradient(135deg, transparent 50%, rgba(255,255,255,.85) 50%, rgba(255,255,255,.85) 58%, transparent 58%,
+                    transparent 70%, rgba(255,255,255,.85) 70%, rgba(255,255,255,.85) 78%, transparent 78%);
+  filter: drop-shadow(0 0 1px rgba(0,0,0,.9));
+  z-index: 10;
+}
+body:hover #grip { opacity: .9; }
+body.no-controls #grip { opacity: 0 !important; }
+body.no-controls:hover #grip { opacity: .35 !important; }
+
+/* Flash when located from the manager */
+body.highlight .cm-face { animation: cm-highlight 1.2s ease 2; }
+@keyframes cm-highlight {
+  0%, 100% { outline: 3px solid transparent; outline-offset: -3px; }
+  50% { outline: 3px solid #ffd166; outline-offset: -3px; }
+}

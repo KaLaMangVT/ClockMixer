@@ -1,0 +1,113 @@
+/* Clock face styles – shared by widgets and manager previews. */
+.cm-root {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.cm-face {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+  padding: var(--cm-pad);
+  background: var(--cm-bg);
+  border-radius: var(--cm-radius);
+  border: var(--cm-border);
+  color: var(--cm-text);
+  font-family: var(--cm-font);
+  font-weight: var(--cm-weight);
+  font-style: var(--cm-italic);
+  letter-spacing: var(--cm-spacing);
+  text-shadow: var(--cm-shadow);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cm-face [hidden] { display: none !important; }
+
+.cm-label { font-size: 17px; color: var(--cm-secondary); font-weight: 600; letter-spacing: .04em; }
+.cm-time-row { display: flex; align-items: baseline; }
+.cm-time { font-size: 72px; }
+.cm-sec { font-size: calc(72px * var(--cm-sec-f, 0.5)); color: var(--cm-secondary); margin-left: 2px; }
+.cm-ampm { font-size: 24px; color: var(--cm-secondary); margin-left: 8px; align-self: flex-start; margin-top: 8px; }
+.cm-date { font-size: 20px; color: var(--cm-secondary); font-weight: 500; }
+
+/* date */
+.cm-date-line { font-size: 34px; }
+.cm-date-wd { font-size: 22px; color: var(--cm-accent); text-transform: uppercase; letter-spacing: .08em; }
+.cm-date-big { font-size: 96px; line-height: .95; }
+.cm-date-my { font-size: 22px; color: var(--cm-secondary); }
+
+/* analog */
+.cm-type-analog { padding: calc(var(--cm-pad) * .6); }
+.cm-analog { width: 220px; height: 220px; display: block; overflow: visible; }
+.cm-analog text { font-family: var(--cm-font); font-weight: var(--cm-weight); }
+.cm-type-analog.cm-no-bg .cm-analog { filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+
+/* world */
+.cm-world { display: flex; gap: 8px; }
+.cm-world-col { flex-direction: column; align-items: stretch; min-width: 260px; }
+.cm-world-row { flex-direction: row; }
+.cm-wz { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 18px; align-items: baseline; }
+.cm-world-row .cm-wz { grid-template-columns: auto; text-align: center; padding: 0 10px; }
+.cm-wz-name { font-size: 18px; color: var(--cm-secondary); font-weight: 600; }
+.cm-wz-time { font-size: 34px; grid-row: span 2; text-align: right; }
+.cm-world-row .cm-wz-time { grid-row: auto; text-align: center; }
+.cm-wz-off { font-size: 13px; color: var(--cm-accent); opacity: .9; }
+
+/* timers */
+.cm-progress { width: 100%; min-width: 200px; height: 6px; border-radius: 3px; background: rgba(127,127,127,.25); overflow: hidden; margin-top: 6px; }
+.cm-progress-fill { height: 100%; background: var(--cm-accent); border-radius: 3px; transition: width .2s linear; }
+.cm-done .cm-time { color: var(--cm-accent); }
+.cm-ringing { animation: cm-pulse 1s ease-in-out infinite; }
+@keyframes cm-pulse { 50% { filter: brightness(1.45); transform: scale(1.015); } }
+
+.cm-laps { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 250px; margin-top: 6px; font-size: 16px; }
+.cm-lap { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 8px; padding: 3px 4px; border-top: 1px solid rgba(127,127,127,.22); }
+.cm-lap.cm-empty { opacity: .25; }
+.cm-lap-n { color: var(--cm-accent); }
+.cm-lap-split { color: var(--cm-secondary); text-align: right; }
+.cm-lap-total { text-align: right; }
+.cm-next { font-size: 16px; color: var(--cm-secondary); margin-top: 2px; }
+
+/* hover controls */
+.cm-controls {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+  display: flex; gap: 6px; align-items: center; flex-wrap: nowrap;
+  padding: 5px; border-radius: 999px;
+  background: rgba(10, 10, 16, .72); backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+  text-shadow: none; font-family: 'Segoe UI', sans-serif;
+}
+.cm-root:hover .cm-controls, .cm-controls.cm-always { opacity: 1; pointer-events: auto; }
+.cm-btn, .cm-chip {
+  border: 0; cursor: pointer; color: #fff; background: rgba(255,255,255,.14);
+  border-radius: 999px; font: 600 14px 'Segoe UI', sans-serif; padding: 6px 12px; min-width: 34px;
+}
+.cm-btn:hover, .cm-chip:hover { background: rgba(255,255,255,.28); }
+.cm-btn.cm-primary { background: var(--cm-accent); color: #111; }
+.cm-chips { display: flex; gap: 4px; margin-right: 6px; padding-right: 8px; border-right: 1px solid rgba(255,255,255,.18); }
+.cm-chip { padding: 5px 8px; font-size: 12px; min-width: 0; }
+
+/* ticker: digital time + rotating slides */
+.cm-type-ticker { gap: 2px; }
+.cm-ticker-top { display: flex; align-items: center; justify-content: center; }
+.cm-clock-icon { width: 58px; height: 58px; margin-right: 14px; flex: none; overflow: visible; }
+.cm-ticker {
+  display: grid; width: 100%; overflow: hidden; color: var(--cm-text);
+  padding: 2px 0; line-height: 1.25;
+}
+.cm-slide {
+  grid-area: 1 / 1; display: flex; align-items: center; gap: .32em;
+  visibility: hidden; white-space: nowrap; min-width: 0;
+}
+.cm-slide.cm-on { visibility: visible; }
+.cm-align-center .cm-slide { justify-content: center; }
+.cm-align-left .cm-slide { justify-content: flex-start; }
+.cm-align-right .cm-slide { justify-content: flex-end; }
+.cm-slide-icon { display: inline-flex; width: 1.15em; height: 1.15em; flex: none; }
+.cm-slide-icon svg, .cm-slide-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: .2em; }
+.cm-slide-label { color: var(--cm-accent); }
+.cm-slide-img { display: block; width: auto; object-fit: contain; }
