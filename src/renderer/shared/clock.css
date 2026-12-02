@@ -1,0 +1,142 @@
+/* Clock face styles – shared by widgets and manager previews. */
+.cm-root {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.cm-face {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+  padding: var(--cm-pad);
+  background: var(--cm-bg);
+  border-radius: var(--cm-radius);
+  border: var(--cm-border);
+  color: var(--cm-text);
+  font-family: var(--cm-font);
+  font-weight: var(--cm-weight);
+  font-style: var(--cm-italic);
+  letter-spacing: var(--cm-spacing);
+  text-shadow: var(--cm-shadow);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cm-face [hidden] { display: none !important; }
+
+.cm-label { font-size: 17px; color: var(--cm-secondary); font-weight: 600; letter-spacing: .04em; }
+.cm-time-row { display: flex; align-items: baseline; }
+.cm-time { font-size: 72px; }
+.cm-sec { font-size: calc(72px * var(--cm-sec-f, 0.5)); color: var(--cm-secondary); margin-left: 2px; }
+.cm-ampm { font-size: 24px; color: var(--cm-secondary); margin-left: 8px; align-self: flex-start; margin-top: 8px; }
+.cm-date { font-size: 20px; color: var(--cm-secondary); font-weight: 500; }
+
+/* date */
+.cm-date-line { font-size: 34px; }
+.cm-date-wd { font-size: 22px; color: var(--cm-accent); text-transform: uppercase; letter-spacing: .08em; }
+.cm-date-big { font-size: 96px; line-height: .95; }
+.cm-date-my { font-size: 22px; color: var(--cm-secondary); }
+
+/* analog */
+.cm-type-analog { padding: calc(var(--cm-pad) * .6); }
+.cm-analog { width: 220px; height: 220px; display: block; overflow: visible; }
+.cm-analog text { font-family: var(--cm-font); font-weight: var(--cm-weight); }
+.cm-type-analog.cm-no-bg .cm-analog { filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+
+/* world */
+.cm-world { display: flex; gap: 8px; }
+.cm-world-col { flex-direction: column; align-items: stretch; min-width: 260px; }
+.cm-world-row { flex-direction: row; }
+.cm-wz { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 18px; align-items: baseline; }
+.cm-world-row .cm-wz { grid-template-columns: auto; text-align: center; padding: 0 10px; }
+.cm-wz-name { font-size: 18px; color: var(--cm-secondary); font-weight: 600; }
+.cm-wz-time { font-size: 34px; grid-row: span 2; text-align: right; }
+.cm-world-row .cm-wz-time { grid-row: auto; text-align: center; }
+.cm-wz-off { font-size: 13px; color: var(--cm-accent); opacity: .9; }
+
+/* timers */
+.cm-progress { width: 100%; min-width: 200px; height: 6px; border-radius: 3px; background: rgba(127,127,127,.25); overflow: hidden; margin-top: 6px; }
+.cm-progress-fill { height: 100%; background: var(--cm-accent); border-radius: 3px; transition: width .2s linear; }
+.cm-done .cm-time { color: var(--cm-accent); }
+.cm-ringing { animation: cm-pulse 1s ease-in-out infinite; }
+@keyframes cm-pulse { 50% { filter: brightness(1.45); transform: scale(1.015); } }
+
+.cm-laps { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 250px; margin-top: 6px; font-size: 16px; }
+.cm-lap { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 8px; padding: 3px 4px; border-top: 1px solid rgba(127,127,127,.22); }
+.cm-lap.cm-empty { opacity: .25; }
+.cm-lap-n { color: var(--cm-accent); }
+.cm-lap-split { color: var(--cm-secondary); text-align: right; }
+.cm-lap-total { text-align: right; }
+.cm-next { font-size: 16px; color: var(--cm-secondary); margin-top: 2px; }
+
+/* face + controls stack (the stack is what gets zoomed to fit) */
+.cm-stack { display: inline-flex; flex-direction: column; align-items: center; flex: none; }
+.cm-ctrl-host {
+  /* contributes no width of its own: always exactly as wide as the face */
+  width: 0; min-width: 100%;
+  margin-top: 34px; display: flex; justify-content: center;
+}
+.cm-ctrl-host[hidden] { display: none; }
+
+/* control panel – separate row below the face */
+.cm-controls {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 0; background: transparent;
+  text-shadow: none; font-family: 'Segoe UI', sans-serif; font-style: normal; letter-spacing: 0;
+  max-width: 100%;
+}
+.cm-btn-row, .cm-chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.cm-btn, .cm-chip {
+  border: 1px solid rgba(255,255,255,.14); cursor: pointer; color: #fff; background: rgba(18,18,26,.86);
+  border-radius: 999px; font: 600 14px 'Segoe UI', sans-serif; padding: 6px 12px; min-width: 34px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.cm-btn:hover, .cm-chip:hover { background: rgba(48,48,66,.95); }
+.cm-btn.cm-primary { background: var(--cm-accent); border-color: transparent; color: #111; }
+.cm-chip { padding: 4px 9px; font-size: 12px; min-width: 0; }
+.cm-ghost { visibility: hidden; }
+
+/* ticker: digital time + rotating slides */
+.cm-type-ticker { gap: 2px; }
+.cm-ticker-top { display: flex; align-items: center; justify-content: center; }
+.cm-clock-icon { width: 58px; height: 58px; margin-right: 14px; flex: none; overflow: visible; }
+.cm-ticker {
+  display: grid; width: 100%; overflow: hidden; color: var(--cm-text);
+  padding: 2px 0; line-height: 1.25;
+}
+.cm-slide {
+  grid-area: 1 / 1; display: flex; align-items: center; gap: .32em;
+  visibility: hidden; white-space: nowrap; min-width: 0;
+}
+.cm-slide.cm-on { visibility: visible; }
+.cm-align-center .cm-slide { justify-content: center; }
+.cm-align-left .cm-slide { justify-content: flex-start; }
+.cm-align-right .cm-slide { justify-content: flex-end; }
+.cm-slide-icon { display: inline-flex; width: 1.15em; height: 1.15em; flex: none; }
+.cm-slide-icon svg, .cm-slide-icon img { width: 100%; height: 100%; object-fit: contain; border-radius: .2em; }
+.cm-slide-label { color: var(--cm-accent); }
+.cm-slide-img { display: block; width: auto; object-fit: contain; }
+
+/* colons: accent on digital/alarm, secondary on ticker (as in the reference look) */
+.cm-type-digital .cm-colon, .cm-type-alarm .cm-colon { color: var(--cm-accent); }
+.cm-type-ticker .cm-colon { color: var(--cm-secondary); }
+.cm-sec .cm-colon { color: inherit; }
+.cm-colon-off { visibility: hidden; }
+.cm-date-wdl { color: var(--cm-accent); }
+
+/* controls inside the face (classic look): overlay at the bottom, shown on hover */
+.cm-controls.cm-inside {
+  position: absolute; left: 6px; right: 6px; bottom: 8px; margin: 0 auto; width: fit-content; z-index: 3;
+  padding: 5px 6px; border-radius: 16px; background: rgba(10, 10, 16, .74); backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity .15s;
+}
+.cm-face:hover .cm-controls.cm-inside, .cm-ringing .cm-controls.cm-inside { opacity: 1; pointer-events: auto; }
+.cm-controls.cm-inside .cm-ghost { display: none; }
+.cm-controls.cm-inside .cm-btn, .cm-controls.cm-inside .cm-chip { box-shadow: none; }
+.cm-controls.cm-inside .cm-btn-row { flex-wrap: nowrap; }
+
+/* fixed-width digits: each digit gets a box as wide as the font's widest digit */
+.cm-d { display: inline-block; width: var(--cm-dw, .62em); text-align: center; }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: cmasset:; script-src 'self'">
+  <title>ClockMixer</title>
+  <link rel="stylesheet" href="../shared/clock.css">
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand">
+      <img src="../../assets/icon.png" alt="">
+      <div>
+        <div class="brand-name">ClockMixer</div>
+        <div class="brand-sub">Desktop clock studio</div>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+    <div id="side-foot"></div>
+  </aside>
+  <main id="main"></main>
+  <div id="toast"></div>
+
+  <script src="../shared/i18n.js"></script>
+  <script src="../shared/clock-core.js"></script>
+  <script src="../shared/sound.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>
