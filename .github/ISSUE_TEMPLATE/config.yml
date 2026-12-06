@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 User guide / คู่มือ
+    url: https://github.com/KaLaMangVT/ClockMixer/blob/main/docs/user-guide-en.md
+    about: Most questions are answered here. / คำถามส่วนใหญ่มีคำตอบในคู่มือ
+  - name: ❤️ Support the developer / สนับสนุนผู้พัฒนา
+    url: https://sociabuzz.com/kalamangvt/donate
+    about: Donate through SociaBuzz.

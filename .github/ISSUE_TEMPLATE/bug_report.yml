@@ -1,0 +1,81 @@
+name: 🐞 Bug report / แจ้งปัญหา
+description: Something in ClockMixer doesn't work as expected. / โปรแกรมทำงานผิดปกติ
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve ClockMixer! You can write in English or Thai.
+        ขอบคุณที่ช่วยแจ้งปัญหา เขียนภาษาไทยหรืออังกฤษก็ได้
+  - type: input
+    id: version
+    attributes:
+      label: ClockMixer version / เวอร์ชัน
+      description: Manager window → Help, or the Store page. / ดูที่หน้าต่างจัดการ → ช่วยเหลือ
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Where did you get it? / ได้โปรแกรมมาจากไหน
+      options:
+        - Microsoft Store
+        - Portable (.exe) from the developer / ไฟล์ portable จากผู้พัฒนา
+        - Installer (Setup .exe) / ตัวติดตั้ง
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / เวอร์ชัน Windows
+      placeholder: "Windows 11 23H2"
+  - type: dropdown
+    id: clocktype
+    attributes:
+      label: Clock type / ชนิดนาฬิกา
+      multiple: true
+      options:
+        - Digital
+        - Flip clock
+        - 7-segment LCD
+        - Digital + ticker
+        - Flip + ticker
+        - LCD + ticker
+        - Analog
+        - Time rings
+        - Word clock
+        - Binary
+        - Date
+        - World clock
+        - Countdown
+        - Stopwatch
+        - Alarm
+        - Not about a clock / ไม่เกี่ยวกับนาฬิกาตัวไหน
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / เกิดอะไรขึ้น
+      description: What did you expect, and what happened instead? / คาดว่าจะเป็นอย่างไร แต่เกิดอะไรขึ้นแทน
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / ขั้นตอนที่ทำให้เกิดปัญหา
+      placeholder: |
+        1. Add a Countdown clock
+        2. Press Start
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshots or video / ภาพหน้าจอหรือวิดีโอ
+      description: Drag files here. Hide anything private first. / ลากไฟล์มาวางได้ ปิดข้อมูลส่วนตัวก่อน
+  - type: textarea
+    id: obs
+    attributes:
+      label: OBS / streaming setup (if related) / ถ้าเกี่ยวกับ OBS
+      placeholder: "Window Capture / Browser Source (exported HTML), OBS version..."

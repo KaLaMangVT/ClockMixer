@@ -1,0 +1,21 @@
+name: 💡 Feature request / เสนอฟีเจอร์
+description: An idea for a new clock, theme or option. / ไอเดียนาฬิกา ธีม หรือตัวเลือกใหม่
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / ไอเดีย
+      description: What would you like ClockMixer to do? / อยากให้โปรแกรมทำอะไรได้
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How would you use it? / จะเอาไปใช้ยังไง
+      description: Your stream, desk or workflow. / เช่นใช้ในไลฟ์แบบไหน
+  - type: textarea
+    id: refs
+    attributes:
+      label: Pictures or examples / ภาพตัวอย่าง
+      description: A sketch, screenshot or link helps a lot. / ภาพหรือลิงก์ตัวอย่างช่วยได้มาก
